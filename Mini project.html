@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyage Vista | Travel & Tourism</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #22303f;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.navbar {
+    background: #0c1f35;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #e8604c;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 25px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.btn-accent {
+    background: #e8604c;
+    color: white;
+}
+
+.btn-dark {
+    background: #14304f;
+    color: white;
+}
+
+.hero {
+    background: linear-gradient(120deg, #14304f, #1a7f6e, #e8604c);
+    color: white;
+    text-align: center;
+    padding: 110px 20px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin: 20px;
+}
+
+.hero p {
+    margin: 15px auto;
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.stats strong {
+    display: block;
+    font-size: 28px;
+    color: #ffd180;
+}
+
+.section {
+    padding: 65px 6%;
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #14304f;
+}
+
+.subtitle {
+    text-align: center;
+    color: #5d6b7a;
+    margin-bottom: 35px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0002;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content p {
+    color: #5d6b7a;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.card-content h3 {
+    color: #14304f;
+}
+
+.feature {
+    background: #f6f1e7;
+    text-align: center;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.feature h3 {
+    margin: 12px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-hero {
+    background: linear-gradient(120deg, #14304f, #1a7f6e);
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.page-hero h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.contact-form {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    background: #f6f1e7;
+    border-radius: 12px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+.footer {
+    background: #0c1f35;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.footer p {
+    margin: 10px;
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .stats {
+        gap: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" href="#" onclick="showPage('home')">Voyage Vista</a>
+
+    <nav class="nav-links">
+        <a onclick="showPage('home')" class="active">Home</a>
+        <a onclick="showPage('destinations')">Destinations</a>
+        <a onclick="showPage('packages')">Packages</a>
+        <a onclick="showPage('gallery')">Gallery</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+
+    <button class="btn btn-accent" onclick="showPage('contact')">
+        Plan a Trip
+    </button>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <p>EXPLORE THE WORLD WITH US</p>
+        <h1>Journey Beyond<br>the Ordinary</h1>
+
+        <p>
+            Handcrafted tours to the world's most breathtaking places.
+            Explore beautiful islands, timeless cities and mountains.
+        </p>
+
+        <button class="btn btn-accent" onclick="showPage('destinations')">
+            Explore Destinations
+        </button>
+
+        <button class="btn btn-dark" onclick="showPage('packages')">
+            View Packages
+        </button>
+
+        <div class="stats">
+            <div><strong>40+</strong>Destinations</div>
+            <div><strong>12k</strong>Happy Travellers</div>
+            <div><strong>15</strong>Years of Trust</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Why Travel With Voyage Vista?</h2>
+        <p class="subtitle">Making every journey special and memorable.</p>
+
+        <div class="grid">
+            <div class="feature">
+                <h3>★ Expert Local Guides</h3>
+                <p>Explore places with experienced local guides.</p>
+            </div>
+
+            <div class="feature">
+                <h3>✈ All-Inclusive Comfort</h3>
+                <p>Enjoy comfortable travel, hotels and meals.</p>
+            </div>
+
+            <div class="feature">
+                <h3>♥ 24/7 Support</h3>
+                <p>Get support throughout your journey.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" style="background:#f6f1e7">
+        <h2>Featured Destinations</h2>
+        <p class="subtitle">Discover beautiful places around the world.</p>
+
+        <div class="grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800" alt="Santorini">
+                <div class="card-content">
+                    <h3>Santorini, Greece</h3>
+                    <p>Beautiful white buildings and blue sea views.</p>
+                    <button class="btn btn-accent" onclick="showDetail('Santorini')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali">
+                <div class="card-content">
+                    <h3>Bali, Indonesia</h3>
+                    <p>Beautiful temples, green landscapes and beaches.</p>
+                    <button class="btn btn-accent" onclick="showDetail('Bali')">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800" alt="Swiss Alps">
+                <div class="card-content">
+                    <h3>Swiss Alps</h3>
+                    <p>Enjoy beautiful mountains and peaceful lakes.</p>
+                    <button class="btn btn-accent" onclick="showDetail('Swiss Alps')">View Details</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<section id="destinations" class="page">
+
+    <div class="page-hero">
+        <h1>Our Destinations</h1>
+        <p>Find your next favourite travel destination.</p>
+    </div>
+
+    <div class="section">
+        <div class="grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800" alt="Greece">
+                <div class="card-content">
+                    <h3>Santorini, Greece</h3>
+                    <p>Explore beautiful islands and beaches.</p>
+                    <button class="btn btn-accent" onclick="showDetail('Santorini')">Explore</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali">
+                <div class="card-content">
+                    <h3>Bali, Indonesia</h3>
+                    <p>Discover temples and green rice fields.</p>
+                    <button class="btn btn-accent" onclick="showDetail('Bali')">Explore</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800" alt="Switzerland">
+                <div class="card-content">
+                    <h3>Swiss Alps</h3>
+                    <p>Enjoy mountains and scenic views.</p>
+                    <button class="btn btn-accent" onclick="showDetail('Swiss Alps')">Explore</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Paris">
+                <div class="card-content">
+                    <h3>Paris, France</h3>
+                    <p>Visit the Eiffel Tower and beautiful streets.</p>
+                    <button class="btn btn-accent" onclick="showDetail('Paris')">Explore</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800" alt="Dubai">
+                <div class="card-content">
+                    <h3>Dubai, UAE</h3>
+                    <p>Experience modern buildings and desert views.</p>
+                    <button class="btn btn-accent" onclick="showDetail('Dubai')">Explore</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<section id="packages" class="page">
+
+    <div class="page-hero">
+        <h1>Travel Packages</h1>
+        <p>Choose a package for your next adventure.</p>
+    </div>
+
+    <div class="section">
+        <div class="grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800" alt="Greece package">
+                <div class="card-content">
+                    <h3>Greece Package</h3>
+                    <p>5 Days / 4 Nights</p>
+                    <h3>₹45,000</h3>
+                    <p>Hotel, sightseeing and local transport.</p>
+                    <button class="btn btn-accent" onclick="bookPackage('Greece Package')">Book Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali package">
+                <div class="card-content">
+                    <h3>Bali Package</h3>
+                    <p>6 Days / 5 Nights</p>
+                    <h3>₹55,000</h3>
+                    <p>Hotel, breakfast and sightseeing.</p>
+                    <button class="btn btn-accent" onclick="bookPackage('Bali Package')">Book Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800" alt="Switzerland package">
+                <div class="card-content">
+                    <h3>Switzerland Package</h3>
+                    <p>7 Days / 6 Nights</p>
+                    <h3>₹75,000</h3>
+                    <p>Hotel, mountain sightseeing and transport.</p>
+                    <button class="btn btn-accent" onclick="bookPackage('Switzerland Package')">Book Now</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<section id="gallery" class="page">
+
+    <div class="page-hero">
+        <h1>Travel Gallery</h1>
+        <p>Beautiful memories from around the world.</p>
+    </div>
+
+    <div class="section">
+        <div class="grid gallery">
+
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Paris">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800" alt="Santorini">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800" alt="Dubai">
+            <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800" alt="Mountains">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800" alt="Beach">
+
+        </div>
+    </div>
+
+</section>
+
+
+<section id="contact" class="page">
+
+    <div class="page-hero">
+        <h1>Contact Us</h1>
+        <p>Let's plan your next trip together.</p>
+    </div>
+
+    <div class="section">
+
+        <h2>Travel Enquiry Form</h2>
+        <p class="subtitle">Fill in your details and travel preferences.</p>
+
+        <form class="contact-form" onsubmit="submitForm(event)">
+
+            <input type="text" placeholder="Enter Your Name" required>
+
+            <input type="email" placeholder="Enter Your Email" required>
+
+            <input type="tel" placeholder="Enter Phone Number" required>
+
+            <select required>
+                <option value="">Select Destination</option>
+                <option>Santorini</option>
+                <option>Bali</option>
+                <option>Swiss Alps</option>
+                <option>Paris</option>
+                <option>Dubai</option>
+            </select>
+
+            <input type="date" required>
+
+            <textarea rows="5" placeholder="Your Message"></textarea>
+
+            <button type="submit" class="btn btn-accent">
+                Submit Enquiry
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<section id="details" class="page">
+
+    <div class="page-hero">
+        <h1 id="detail-title">Destination Details</h1>
+        <p>Discover more about your favourite destination.</p>
+    </div>
+
+    <div class="section">
+        <div class="card-content" style="max-width:750px;margin:auto;text-align:center">
+            <h2 id="detail-heading"></h2>
+            <p id="detail-description" style="margin:20px;line-height:1.8"></p>
+
+            <button class="btn btn-accent" onclick="showPage('packages')">
+                View Travel Packages
+            </button>
+
+            <button class="btn btn-dark" onclick="showPage('destinations')">
+                Back to Destinations
+            </button>
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+    <h2 style="color:white">Voyage Vista</h2>
+    <p>Turning travel dreams into beautiful journeys.</p>
+    <p>Email: hello@voyagevista.com</p>
+    <p>© 2026 Voyage Vista Travels</p>
+</footer>
+
+<script>
+
+function showPage(pageId) {
+
+    document.querySelectorAll('.page').forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+        link.classList.remove('active');
+    });
+
+    const navLink = Array.from(document.querySelectorAll('.nav-links a'))
+        .find(link => link.textContent.trim().toLowerCase() === pageId);
+
+    if (navLink) {
+        navLink.classList.add('active');
+    }
+
+    window.scrollTo(0, 0);
+}
+
+function showDetail(place) {
+
+    const descriptions = {
+        "Santorini": "Santorini is a beautiful Greek island famous for white houses, blue domes, amazing sunsets and beautiful sea views.",
+        "Bali": "Bali is an Indonesian island known for its green rice terraces, ancient temples, beaches and natural beauty.",
+        "Swiss Alps": "The Swiss Alps are famous for snow-covered mountains, peaceful lakes, beautiful villages and scenic train journeys.",
+        "Paris": "Paris is the capital of France, famous for the Eiffel Tower, museums, cafes and beautiful architecture.",
+        "Dubai": "Dubai is a popular destination known for modern skyscrapers, shopping malls, desert adventures and luxury attractions."
+    };
+
+    document.getElementById('detail-title').textContent = place;
+    document.getElementById('detail-heading').textContent = place;
+    document.getElementById('detail-description').textContent =
+        descriptions[place] || "Discover this beautiful destination.";
+
+    showPage('details');
+}
+
+function bookPackage(packageName) {
+    showPage('contact');
+
+    const message = document.querySelector('.contact-form textarea');
+    message.value = "I am interested in booking the " + packageName + ".";
+}
+
+function submitForm(event) {
+    event.preventDefault();
+
+    alert("Thank you! Your travel enquiry has been submitted successfully.");
+
+    event.target.reset();
+}
+
+</script>
+
+</body>
+</html>
